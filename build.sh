@@ -13,4 +13,4 @@ DAY="$(printf 'day%02d' "$((10#$1))")"
 
 mkdir -p build
 
-"$SRC_ROOT/build.sh" -I "$SRC_ROOT/lib" "solutions/$DAY.s" "build/$DAY.bin"
+"$SRC_ROOT/build.sh" -I "$SRC_ROOT/lib" -L "build/$DAY.sym" "solutions/$DAY.s" "build/$DAY.bin"

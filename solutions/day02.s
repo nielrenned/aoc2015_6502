@@ -38,11 +38,6 @@ loop:
   jmp done ; If we hit the null-terminator, we're done
 
 process_present:
-  lda #0
-  sta L1
-  sta L2
-  sta L3
-
   loadDec L1, #"x"
   loadDec L2, #"x"
   loadDec L3, #10 ; \n is ascii value 10
