@@ -13,4 +13,16 @@ DAY="$(printf 'day%02d' "$((10#$1))")"
 
 mkdir -p build
 
-"$SRC_ROOT/build.sh" -I "$SRC_ROOT/lib" -L "build/$DAY.sym" "solutions/$DAY.s" "build/$DAY.bin"
+FLAGS=(
+    -Fbin               # output a raw binary, with no header
+    -dotdir             # directives must start with a dot (.org, .macro, .byte)
+    -wdc02              # enable the WDC 65C02 instruction set
+    -ignore-mult-inc    # include each file only once
+    -Ilib               # search lib/ for includes
+)
+
+vasm6502_oldstyle \
+  "${FLAGS[@]}" \
+  -L "build/$DAY.sym" \
+  -o "build/$DAY.bin" \
+  "solutions/$DAY.s"
