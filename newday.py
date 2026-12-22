@@ -18,7 +18,7 @@ done:
   jsr lcd_instruction
   
   print_string part2
-  ; TODO: output Part 1 answer
+  ; TODO: output Part 2 answer
 
   stp
 
