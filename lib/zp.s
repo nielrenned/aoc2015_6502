@@ -14,6 +14,7 @@ Q32 = $08
 R32 = $0C
 
 I16 = $10        ; 16-bit index register
+J16 = $12        ; 16-bit index register
 
 DEC_DIGITS = $20 ; 11 bytes (up to 10 digits + null terminator)
 

@@ -142,6 +142,42 @@ sub16:
   sta R16 + 1
   rts
 
+; Divides A8 by B8
+; Q8 = quotient
+; R8 = remainder
+divmod8:
+  ; Init remainder to be zero
+  stz R8
+
+  ; Init quotient with A16
+  mov A8, Q8
+  clc
+
+  ldx #8
+.divloop:
+  ; rotate quotient and remainder
+  rol Q8
+  rol R8
+
+  ; a,y = dividend - divisor
+  lda R8
+  bcs .subtract
+  cmp B8
+  bcc .next  ; branch if dividend < divisor
+  sta R8
+
+.subtract:
+  sbc B8
+  sta R8
+  sec
+
+.next:
+  dex
+  bne .divloop
+
+  rol Q8
+  rts
+
 ; Divides A16 by B16
 ; Q16 = quotient
 ; R16 = remainder

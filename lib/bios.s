@@ -107,6 +107,49 @@ lcd_print_string:
   rts
 
 
+; Print the contents of A8 at the cursor, interpreted as an unsigned integer
+; Clobbers A8 and B8
+lcd_print_u8:
+  lda #10
+  sta B8
+  stz DEC_DIGITS ; Reset digit string
+.digit_loop:
+  jsr divmod8
+
+  lda R8
+  clc
+  adc #"0"
+  jsr push_char
+
+  mov Q8, A8 ; put quotient back in A
+
+  lda A8
+  bne .digit_loop ; branch if the quotient is not zero 
+  
+  print_string DEC_DIGITS
+  rts
+
+
+; Print the contents of A8 at the cursor, interpreted as a signed integer
+; Clobbers A8 and B8
+lcd_print_s8:
+  ; Check if sign bit is set
+  lda A8
+  bpl .positive
+
+  ; If negative, negate A, print a hyphen, and then print the positive version
+  eor #$ff ; invert A8
+  inc A    ; add 1 to A8 (2s complement)
+  sta A8   ; invert high byte of A16
+
+  lda #"-"
+  jsr lcd_print_char
+
+.positive
+  jsr lcd_print_u8
+  rts
+
+
 ; Print the contents of A16 at the cursor, interpreted as an unsigned integer
 ; Clobbers A16 and B16
 lcd_print_u16:
