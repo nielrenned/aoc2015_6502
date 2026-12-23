@@ -7,10 +7,9 @@ P2_DONE = $202
 reset:
   jsr lcd_init
 
-  lda #0
-  sta A16
-  sta A16 + 1
-  sta P2_DONE
+  stz A16
+  stz A16 + 1
+  stz P2_DONE
 
   loadaddr input, I16
 

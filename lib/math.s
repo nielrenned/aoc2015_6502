@@ -147,9 +147,8 @@ sub16:
 ; R16 = remainder
 divmod16:
   ; Init remainder to be zero
-  lda #0
-  sta R16
-  sta R16+1
+  stz R16
+  stz R16 + 1
 
   ; Init quotient with A16
   mov16 A16, Q16
@@ -188,11 +187,10 @@ divmod16:
 ; R32 = remainder
 divmod32:
   ; Init remainder to be zero
-  lda #0
-  sta R32
-  sta R32+1
-  sta R32+2
-  sta R32+3
+  stz R32
+  stz R32 + 1
+  stz R32 + 2
+  stz R32 + 3
 
   ; Init quotient with A32
   mov32 A32, Q32

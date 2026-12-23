@@ -19,15 +19,14 @@ VOLUME = $FC
 reset:
   jsr lcd_init
 
-  lda #0
-  sta P1_TOTAL
-  sta P1_TOTAL + 1
-  sta P1_TOTAL + 2
-  sta P1_TOTAL + 3
-  sta P2_TOTAL
-  sta P2_TOTAL + 1
-  sta P2_TOTAL + 2
-  sta P2_TOTAL + 3
+  stz P1_TOTAL
+  stz P1_TOTAL + 1
+  stz P1_TOTAL + 2
+  stz P1_TOTAL + 3
+  stz P2_TOTAL
+  stz P2_TOTAL + 1
+  stz P2_TOTAL + 2
+  stz P2_TOTAL + 3
 
   loadaddr input, I16
 
@@ -83,17 +82,15 @@ process_present:
   
   ; save to the total
   mov32 P1_TOTAL, A32
-  lda #0
-  sta B32 + 2
-  sta B32 + 3
+  stz B32 + 2
+  stz B32 + 3
   jsr add32
   mov32 R32, P1_TOTAL
 
   ; calculate the volume
   mov16 A1, A16
   mov L3, B16
-  lda #0
-  sta B16 + 1
+  stz B16 + 1
   jsr mul16
   mov32 R32, A32
   
@@ -103,10 +100,9 @@ process_present:
   adc L2
   asl
   sta B32
-  lda #0
-  sta B32 + 1
-  sta B32 + 2
-  sta B32 + 3
+  stz B32 + 1
+  stz B32 + 2
+  stz B32 + 3
   jsr add32
   
   ; add to the total

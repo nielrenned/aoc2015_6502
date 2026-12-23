@@ -65,12 +65,10 @@ lcd_wait:
 lcd_instruction:
   jsr lcd_wait
   sta PORTB
-  lda #0         ; Clear RS/RW/E bits
-  sta PORTA      
+  stz PORTA      
   lda #E         ; Set enable bit to send the instruction
   sta PORTA
-  lda #0         ; Clear RS/RW/E bits
-  sta PORTA
+  stz PORTA
   rts
 
 
@@ -114,9 +112,8 @@ lcd_print_string:
 lcd_print_u16:
   lda #10
   sta B16
-  lda #0
-  sta B16 + 1
-  sta DEC_DIGITS ; Reset digit string
+  stz B16 + 1
+  stz DEC_DIGITS ; Reset digit string
 .digit_loop:
   jsr divmod16
 
@@ -147,6 +144,7 @@ lcd_print_s16:
 
   lda A16
   eor #$ff    ; invert low byte of A16
+  sta A16
   inc16 A16   ; add 1 to A16 (2s complement)
 
   lda #"-"
@@ -161,11 +159,10 @@ lcd_print_s16:
 lcd_print_u32:
   lda #10
   sta B32
-  lda #0
-  sta B32 + 1
-  sta B32 + 2
-  sta B32 + 3
-  sta DEC_DIGITS ; Reset digit string
+  stz B32 + 1
+  stz B32 + 2
+  stz B32 + 3
+  stz DEC_DIGITS ; Reset digit string
 .digit_loop:
   jsr divmod32
 
